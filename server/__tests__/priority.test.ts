@@ -1,0 +1,42 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { isBigNews } from "../../shared/asks.js";
+import { inFolder } from "../../shared/names.js";
+import { habit } from "../habit.js";
+import type { Message } from "../../shared/types.js";
+
+// Hepsi uydurma.
+test("Important news is recognised by meaning, ordinary chat is not", () => {
+  const big = ["Ahmet abiyi kaybettik", "dedem vefat etti", "başın sağolsun", "cenaze yarın", "babam hastanede", "kaza yaptık", "annem ameliyata girdi", "acil ara beni", "acilen dön", "yarınki sınav iptal", "toplantı ertelendi", "başvuru için son gün", "telefonum çalındı", "köpeğimiz öldü"];
+  const small = ["selam", "tamam oldu", "ne oldu", "yemek hazır", "para kazandım", "acil değil", "başka bir şey", "geldim", "sınav nasıldı", "son durumu yazarım", "kazak aldım", "acıktım"];
+  assert.deepEqual(big.filter((s) => !isBigNews(s)), []);
+  assert.deepEqual(small.filter((s) => isBigNews(s)), []);
+});
+
+test("A person in a folder carries the folder name once", () => {
+  assert.equal(inFolder("Deniz Yılmaz", "Abc"), "Abc - Deniz Yılmaz");
+  assert.equal(inFolder("ABC - Proje", "Abc"), "ABC - Proje");
+  assert.equal(inFolder("Abcan", "Abc"), "Abc - Abcan");
+  assert.equal(inFolder("Abc", "Abc"), "Abc");
+  assert.equal(inFolder("Ali"), "Ali");
+});
+
+test("Habits come from many messages, never from a few", () => {
+  const talk = (...bodies: string[]) => bodies.map((body, i): Message => ({ id: String(i), workspaceId: "x", senderName: "A", direction: "inbound", body, aiGenerated: false, sentAt: "2026-12-22T10:00:00Z" }));
+  const six = (...b: string[]) => talk(...Array.from({ length: 6 }, () => b).flat());
+  assert.deepEqual(habit(talk("selam kanka", "naber kanka", "aynen knk")).traits, [], "üç mesajdan hüküm çıkmaz");
+  const casual = habit(six("naber kanka", "aynen knk"));
+  assert.equal(casual.text, "Samimi yazıyor, kısa mesajlar yazıyor");
+  assert.deepEqual([casual.formal, casual.looked, casual.traits[0]!.hits, casual.traits[0]!.examples.length], [false, 12, 12, 2]);
+  assert.equal(habit(six("Sayın Hocam, dosyayı inceleyip bana dönebilir misiniz", "Bilgilerinize sunar iyi çalışmalar dilerim efendim")).text, "Resmi yazıyor");
+  assert.equal(habit(six("yarın okula geç gideceğim sanırım", "akşam eve erken döneceğim galiba")).text, "");
+});
+
+test("A stated wish needs one message, and the latest wish wins", () => {
+  const talk = (...bodies: string[]) => bodies.map((body, i): Message => ({ id: String(i), workspaceId: "x", senderName: "A", direction: "inbound", body, aiGenerated: false, sentAt: "2026-12-22T10:00:00Z" }));
+  const [t] = habit(talk("Özet yeter bana", "Tamam")).traits;
+  assert.deepEqual([t!.text, t!.asked, t!.examples], ["Kısa cevap istiyor", true, [{ id: "0", text: "Özet yeter bana" }]]);
+  assert.equal(habit(talk("kısa yaz", "bu sefer detaylı anlat")).text, "Ayrıntılı cevap istiyor");
+  assert.equal(habit(talk("lütfen geç dönmeyin")).text, "Bekletilmeyi sevmiyor");
+  for (const s of ["kısa bir işim var", "geç döneceğim", "seni bekletmedim", "özet çıkardım", "internet yetmedi"]) assert.equal(habit(talk(s)).text, "", s);
+});
