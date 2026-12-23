@@ -1,6 +1,6 @@
 import type { Message } from "../shared/types.js";
 import type { CompanyBrief, CompanyChat, Conflict, Source } from "../shared/company.js";
-import { isBigNews, isClosing, wantsReply } from "../shared/asks.js";
+import { isBigNews, isClosing, isWorkNews, wantsReply } from "../shared/asks.js";
 import { habit } from "./habit.js";
 import { classifyMessage } from "./memory.js";
 
@@ -83,8 +83,9 @@ export function buildBrief(chats: ChatMessages[], now = Date.now()): CompanyBrie
       const shown = open.slice(-5);
       // Son beş mesajdan eski kalan önemli mesaj, o yoksa soru da görünsün. Kullanıcının işareti tahminden önce gelir.
       const marked = open.filter((m) => chat.marked?.has(m.id));
-      const big = marked.at(-1) ?? open.filter((m) => isBigNews(m.body)).at(-1);
-      const old = big ?? open.filter((m) => wantsReply(m.body)).at(-1);
+      const latest = (is: (body: string) => boolean) => open.filter((m) => is(m.body)).at(-1);
+      const big = marked.at(-1) ?? latest(isBigNews) ?? latest(isWorkNews);
+      const old = big ?? latest(wantsReply);
       if (old && !shown.includes(old)) shown[0] = old;
       // Önemli haber varsa satır onunla açılır: altındaki sohbet, haberi kimin ne zaman verdiğini gizlemesin.
       const lead = big ?? shown.at(-1)!;

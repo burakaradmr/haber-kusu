@@ -64,6 +64,13 @@ test("Only starred chats and important news notify until the user asks for more"
   assert.equal((await call("PUT", "/rules", { key: "folder:yok", on: true })).status, 400);
 });
 
+test("Work news stays silent until the user turns it on", async () => {
+  assert.equal(noticeFor(chat(), "Ada", "toplantı yarın 10'a alındı", now()), null);
+  assert.equal((await call("PUT", "/rules", { key: "work", on: true })).status, 200);
+  assert.match(noticeFor(chat(), "Ada", "toplantı yarın 10'a alındı", now())!.title, /önemli olabilir$/);
+  assert.equal(noticeFor(chat(), "Ada", "toplantı notlarını attım", now()), null);
+});
+
 test("Old messages and a conversation in progress stay quiet, a burst rings once", () => {
   const id = chat({ star: true });
   assert.equal(noticeFor(id, "Ada", "naber", ago(2 * 3600_000)), null);

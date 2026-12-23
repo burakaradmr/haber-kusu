@@ -196,7 +196,7 @@ export interface MemoryItem {
 /** Kim yazınca telefona haber verileceği. */
 export interface PushRule {
   key: string;
-  kind: "star" | "news" | "folder" | "rest";
+  kind: "star" | "news" | "work" | "folder" | "rest";
   name: string;
   on: boolean;
 }

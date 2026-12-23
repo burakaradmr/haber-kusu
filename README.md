@@ -6,31 +6,85 @@ WhatsApp'ta herkes aynı listede, en son yazan en üstte. Annenin mesajı da der
 
 ![Cevap bekleyenler: önce sınav iptali haberi, sonra yıldızlı kişiler, sonra klasör](docs/ekran.png)
 
-## Ne yapar
+## Öne çıkarma
 
-- **Cevap bekleyenler:** Sana soru soran, bir şey isteyen veya önemli haber veren mesajları tek sayfada toplar. Sıralamayı kendin değiştirebilirsin.
-- **Yıldız ve klasör:** Önemli kişileri yıldızlarsın, aynı işteki kişileri ve grupları bir klasörde toplarsın.
-- **Kişiye özel bağlam:** Her sohbetin kendi notları, hafızası, yapılacakları, takvimi ve dosyaları vardır.
-- **Bildirim:** Telefonuna yalnız seçtiklerin haber verir.
-- **Fotoğraf ve dosyalar:** Bütün sohbetlerdeki görseller ve belgeler tek yerde aranır.
+"Cevap bekleyenler" sayfası cevap yazmadığın herkesi gösterir, ama senin belirlediğin sırayla:
 
-### Telefonda
+1. **Önemli mesajlar:** Kimden gelirse gelsin. Acil durum, iptal, saat değişikliği, bugün yetişmesi gereken iş, gelmeyen ödeme gibi. Grupta altına onlarca mesaj yazılsa da haberin kendisi, kimin yazdığı ve ne zaman yazdığı üstte kalır.
+2. **Yıldızlı kişiler**
+3. **Klasörler**
+4. **Diğerleri**
 
-![Telefonda cevap bekleyenler, yıldızlı kişiden gelen bildirim ve sohbet](docs/telefon.png)
+**Öncelik sırası sabit değildir.** "Sırala" penceresinde satırları sürükleyip kendi sıranı kurarsın: annen her şeyin üstünde, iş klasörü en altta olabilir. Telefon ve bilgisayar aynı sırayı görür.
 
-### Klasör
+| Öncelik sırası | Sağ tık menüsü (telefonda basılı tut) |
+| --- | --- |
+| ![Önce kim görünsün: önemli mesajlar, yıldızlılar, klasör ve diğerleri sürüklenerek sıralanıyor](docs/sira.png) | ![Bir sohbetin menüsü: okundu say, yapılacak ekle, yıldız, sıra, dosyalar, not, ad, klasör](docs/menu.png) |
 
-Aynı iş için ayrı ayrı konuştuğun kişiler tek sayfada: kim cevap bekliyor, hangi karar alındı, kim ne yazdı.
+Cevap yazınca sohbet listeden kalkar. Yazmana gerek yoksa "Halledildi" dersin. "Tamam", "sağ ol" gibi konuşmayı kapatan mesajlar listeye girmez.
+
+## Bütün özellikler
+
+**Sohbetler**
+- Yazıştığın kişiler kendiliğinden gelir, grupları sen eklersin. İstemediğin kişiye "Takip etme" dersin.
+- Cevabını buradan yazarsın, WhatsApp'tan gider.
+- Bir mesajı **önemli** işaretler ya da **yapılacağa** çevirirsin.
+- Ada göre arar; klasöre, okunma ve cevap durumuna, kişi/grup oluşuna, zamana ve işarete göre süzersin.
+- Sohbetin adını burada değiştirebilirsin, WhatsApp'taki adı aynı kalır.
+
+**Kişiye özel bağlam**
+- **Not:** "Resmi yaz, geç cevap verilmesini sevmiyor" gibi. Kişi yazınca mesajının yanında görünür.
+- **Nasıl yazışıyor:** Samimi mi resmî mi, kısa mı yazıyor? Dayandığı mesajlarla birlikte gösterir.
+- **Hafıza:** Mesajlardaki istek, söz, karar, değişiklik ve tercihleri ayırır.
+- **Takvim ve dosyalar:** Her sohbetin kendi toplantıları, teslim tarihleri ve dosyaları.
+- **Eski mesajlar:** Telefondan istenir ya da WhatsApp'ın dışa aktardığı TXT/ZIP dosyasından eklenir.
+
+![Kişi bilgisi: nasıl yazıştığı, dayandığı mesajlar ve senin notun](docs/kisi.png)
+
+**Klasör**
+- Aynı iş için ayrı ayrı konuştuğun kişiler ve gruplar tek sayfada: kim cevap bekliyor, hangi karar alındı, sen ne söz verdin.
+- İki kişi aynı iş için farklı gün söylediyse uyarır.
 
 ![Sergi ekibi klasörü: cevap bekleyenler, kararlar ve bütün konuşmalar](docs/klasor.png)
 
-### Fotoğraf ve dosyalar
+**Yapılacaklar**
+- Bütün sohbetlerden çıkan işler tek listede: açık, yapılıyor, bitti. Son tarih ve öncelik eklenir.
+- İşe basınca hangi mesajdan çıktığı yanında açılır.
+
+![Yapılacaklar listesi ve işin çıktığı mesaj](docs/yapilacak.png)
+
+**Fotoğraf ve dosyalar**
+- Bütün sohbetlerdeki görseller ve belgeler tek yerde aranır, süzülür, indirilir.
 
 ![Bütün sohbetlerdeki fotoğraflar](docs/dosyalar.png)
 
+**Bildirim**
+- Telefonuna yalnız seçtiklerin haber verir. Başlangıçta yıldızlılar ve önemli haberler açıktır; iş ve okul haberleri, klasörler ve diğer herkes kapalıdır.
+- Peş peşe gelen mesajlar telefonu durmadan öttürmez, az önce cevap yazdığın kişi için bildirim gelmez.
+- WhatsApp bağlantısı koparsa onu da haber verir.
+
+![Bildirim ayarları: kim yazınca haber verilsin](docs/bildirim.png)
+
+**Yapay zekâ (isteğe bağlı, kapalı gelir)**
+- Okunmamış mesajları özetler, notunu ve konuşmayı dikkate alarak cevap taslağı yazar. Taslağı sen okumadan hiçbir şey gönderilmez.
+
+**Telefon ve bilgisayar**
+- İkisinde de aynı uygulama çalışır, telefonda ana ekrana eklenir. Koyu görünümü vardır.
+
+![Telefonda cevap bekleyenler, yıldızlı kişiden gelen bildirim ve sohbet](docs/telefon.png)
+
 ## Nasıl karar veriyor
 
-"Önemli haber" ve "cevap bekliyor" ayrımı, uygulamanın içindeki Türkçe kurallarla yapılır. Kural bazen yanılır; bu yüzden kesin konuşmaz, "olabilir" der.
+"Önemli" ve "cevap bekliyor" ayrımı, uygulamanın içindeki Türkçe kurallarla yapılır; mesajlar bunun için hiçbir yere gönderilmez. Kurallar tek kelimeye değil, neyin ne olduğuna bakar:
+
+| Önemli | Sıradan |
+| --- | --- |
+| Ahmet abiyi kaybettik | Maçı kaybettik |
+| Toplantı yarın 10'a alındı | Maç 9'a alındı |
+| Site çöktü | Oyun çöktü |
+| Beni işten çıkardılar | İşten çıkarken ekmek al |
+
+Yine de bazen yanılır. Bu yüzden kesin konuşmaz, "önemli haber olabilir" der ve hiçbir mesajı gizlemez, yalnız sırasını değiştirir.
 
 ## Kendi bilgisayarında denemek
 

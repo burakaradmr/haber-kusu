@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isBigNews } from "../../shared/asks.js";
+import { isBigNews, isWorkNews } from "../../shared/asks.js";
 import { inFolder } from "../../shared/names.js";
 import { habit } from "../habit.js";
 import type { Message } from "../../shared/types.js";
@@ -18,6 +18,16 @@ test("Losing a match is not losing a person", () => {
   const small = ["maçı kaybettik", "Maçı yine kaybettik ya", "kaybettik ya maçı", "3-1 kaybettik", "kaybettik 2-0", "penaltılarda kaybettik", "finali son dakikada kaybettik", "yine kaybettik", "anahtarı kaybettik", "çok zaman kaybettik", "eşyamı kaybettim", "gülmekten öldüm", "yorgunluktan öldük", "şarjım öldü", "işimi böldü", "pastayı bölmüş"];
   assert.deepEqual(big.filter((s) => !isBigNews(s)), []);
   assert.deepEqual(small.filter((s) => isBigNews(s)), []);
+});
+
+test("Work and school messages that hurt when seen late are recognised, ordinary ones are not", () => {
+  const work = ["toplantı yarın 10'a alındı", "Toplantı 14:30'a alındı", "sunum cumaya kaldı", "vardiyan değişti", "teslim tarihi öne çekildi", "sözleşmeyi bugün imzalamamız lazım", "bugün 17:00'ye kadar yetişmesi lazım", "ödevi yarın akşama kadar sisteme yükleyin", "raporu bugün 5'e kadar atın", "projenin son teslimi pazar", "site çöktü", "sistem çalışmıyor kimse giremiyor", "sipariş yanlış gitmiş", "ödeme hâlâ gelmedi", "müşteri vazgeçti", "müşteri çok kızgın hemen dönmen lazım", "patron seni soruyor"];
+  const plain = ["maç 9'a alındı", "maç cumaya kaldı", "oyun çöktü", "fikrim değişti", "derste hoca saçını değişmiş", "toplantıda not alındı", "toplantı notlarını attım", "sınava 3 gün kaldı", "günaydın ekip", "teklif dosyası ektedir", "ödeme geldi", "maaş yattı", "kargoda eksik yok", "müşteri vazgeçmedi", "bugün diziyi bitirmem lazım", "maça yetişmem lazım", "akşama kadar uyudum", "çamaşır makinesi bozuldu", "annem seni soruyor", "işten çıkarken ekmek al", "iptal değil geliyoruz"];
+  assert.deepEqual(work.filter((s) => !isWorkNews(s)), []);
+  assert.deepEqual(plain.filter((s) => isWorkNews(s) || isBigNews(s)), []);
+  const t = performance.now();
+  for (const s of ["toplantı ", "rapor yarın ", "kasa 1 "]) isWorkNews(s.repeat(5000));
+  assert.ok(performance.now() - t < 500, "çok uzun mesaj uygulamayı bekletmez");
 });
 
 test("A person in a folder carries the folder name once", () => {

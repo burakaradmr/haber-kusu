@@ -1,7 +1,7 @@
 import { Router } from "express";
 import * as webpush from "web-push";
 import { z } from "zod";
-import { isBigNews } from "../shared/asks.js";
+import { isBigNews, isWorkNews } from "../shared/asks.js";
 import { readable } from "../shared/media.js";
 import { inFolder } from "../shared/names.js";
 import type { PushRule, PushState } from "../shared/types.js";
@@ -77,6 +77,8 @@ export function rules(): PushRule[] {
   const all: PushRule[] = [
     { key: "star", kind: "star", name: "Yıldızlılar", on: true },
     { key: "news", kind: "news", name: "Önemli haberler", on: true },
+    // Listede yine öne çıkar; gece telefonu öttürmesin diye bildirimi kullanıcı açar.
+    { key: "work", kind: "work", name: "İş ve okul haberleri", on: false },
     ...folders.map((f): PushRule => ({ key: `folder:${f.id}`, kind: "folder", name: String(f.name), on: false })),
     { key: "rest", kind: "rest", name: "Diğer herkes", on: false },
   ];
@@ -96,7 +98,8 @@ export function noticeFor(chatId: string, sender: string, body: string, sentAt: 
   const inChosenFolder = !!chat.folder_id && on.has(`folder:${chat.folder_id}`);
   const other = on.has("rest") && !chat.important && !chat.folder_id;
   const news = on.has("news") && isBigNews(body);
-  if (!chosen && !inChosenFolder && !other && !news) return null;
+  const work = on.has("work") && isWorkNews(body);
+  if (!chosen && !inChosenFolder && !other && !news && !work) return null;
   const mine = db.prepare("SELECT MAX(sent_at) AS at FROM messages WHERE workspace_id = ? AND direction = 'outbound'").get(chatId)?.at;
   if (mine && now - Date.parse(String(mine)) < TALKING) return null;
 
@@ -106,7 +109,7 @@ export function noticeFor(chatId: string, sender: string, body: string, sentAt: 
   const loud = news || now - (lastLoud.get(chatId) ?? 0) > BURST;
   if (loud) lastLoud.set(chatId, now);
   return {
-    title: news ? `${name} · önemli olabilir` : name,
+    title: news || work ? `${name} · önemli olabilir` : name,
     // Uzun mesajın tamamı telefona sığmaz, bildirim servisleri de 4 KB'den büyüğünü almaz.
     body: (group ? `${sender}: ${text}` : text).slice(0, 300),
     path: `/?workspace=${chatId}`,

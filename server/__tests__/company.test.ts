@@ -108,6 +108,12 @@ test("Grupta haberin altına yazılanlar, haberi kimin ne zaman verdiğini deği
   assert.equal(w!.sentAt, "2026-12-22T08:20:00Z", "Halledildi son mesaja kadar kapsar");
 });
 
+test("İş haberi de öne çıkar, ama vefat haberinin önüne geçmez", () => {
+  const work = msg("Toplantı yarın 10'a alındı");
+  assert.equal(buildBrief([chat("A", [work, msg("Not alırsın")])], NOW).waiting[0]!.text, work.body);
+  assert.equal(buildBrief([chat("A", [msg("Ahmet abiyi kaybettik"), work])], NOW).waiting[0]!.text, "Ahmet abiyi kaybettik");
+});
+
 test("Elle önemli işaretlenen mesaj öne çıkar, eskide kalsa ve tahmin başka mesajı seçse de görünür", () => {
   const mine = msg("Kırmızı kutu bende");
   const all = [mine, msg("Ahmet abiyi kaybettik"), ...["Bir", "İki", "Üç", "Dört", "Beş"].map((t) => msg(t))];
