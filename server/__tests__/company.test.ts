@@ -56,7 +56,7 @@ test("Cevap verince bekleyen kalkar, eski arşiv ve teşekkür bekleyen sayılma
   const brief = (messages: Message[]) => buildBrief([chat("Mert", messages)], NOW).waiting;
   assert.equal(brief([ask]).length, 1);
   const two = brief([ask, msg("Bir de SSL kimde?", TUE)])[0]!;
-  assert.deepEqual([two.text, two.earlier.map((m) => m.text), two.since], ["Bir de SSL kimde?", [ask.body], ask.sentAt]);
+  assert.deepEqual([two.text, two.others.map((m) => m.text), two.since], ["Bir de SSL kimde?", [ask.body], ask.sentAt]);
   assert.equal(brief([ask, msg("Gönderdim", TUE, "outbound")]).length, 0);
   assert.equal(brief([{ ...ask, archived: true }]).length, 0);
   assert.equal(brief([ask, { ...msg("Gönderdim", TUE, "outbound"), failed: true }]).length, 1, "gitmeyen mesaj cevap sayılmaz");
@@ -78,26 +78,41 @@ test("Halledildi sohbetin o ana kadarki bütün mesajlarını kapsar, sonraki me
   const handled = (messages: Message[]) => buildBrief([{ ...chat("A", messages), handledAt: TUE }], NOW).waiting;
   assert.equal(handled(old).length, 0);
   const [w] = handled([...old, msg("Beş", "2026-12-22T09:00:01Z")]);
-  assert.deepEqual([w!.text, w!.earlier.length, w!.more], ["Beş", 0, 0]);
+  assert.deepEqual([w!.text, w!.others.length, w!.more], ["Beş", 0, 0]);
 });
 
 test("Çok mesaj birikirse son beşi görünür, eskide kalan soru kaybolmaz", () => {
   const [w] = buildBrief([chat("A", [msg("Kaçta geliyorsun"), msg("Bir"), msg("İki"), msg("Üç"), msg("Dört"), msg("Beş"), msg("Altı")])], NOW).waiting;
-  assert.deepEqual([...w!.earlier.map((m) => m.text), w!.text, w!.more], ["Kaçta geliyorsun", "Üç", "Dört", "Beş", "Altı", 2]);
+  assert.deepEqual([...w!.others.map((m) => m.text), w!.text, w!.more], ["Kaçta geliyorsun", "Üç", "Dört", "Beş", "Altı", 2]);
 });
 
 test("Önemli haber eskide kalsa da görünür ve soruya göre önceliklidir", () => {
   const [w] = buildBrief([chat("A", [msg("Ahmet abiyi kaybettik"), msg("Duydun mu"), ...["Bir", "İki", "Üç", "Dört", "Beş"].map((t) => msg(t))])], NOW).waiting;
   assert.equal(w!.news, true);
-  assert.equal(w!.earlier[0]!.text, "Ahmet abiyi kaybettik");
+  assert.equal(w!.text, "Ahmet abiyi kaybettik");
+  assert.deepEqual(w!.others.map((m) => m.text), ["İki", "Üç", "Dört", "Beş"]);
   assert.equal(buildBrief([chat("A", [msg("Selam")])], NOW).waiting[0]!.news, false);
+});
+
+test("Grupta haberin altına yazılanlar, haberi kimin ne zaman verdiğini değiştirmez", () => {
+  const from = (senderName: string, body: string, at: string) => ({ ...msg(body, at), senderName });
+  const all = [
+    from("Kaan", "Selam", "2026-12-20T08:00:00Z"),
+    from("Sekreterlik", "Yarınki sınav iptal", "2026-12-22T08:00:00Z"),
+    from("Kaan", "ohh be", "2026-12-22T08:10:00Z"),
+    from("Zeynep", "Diğeri aynı günde mi?", "2026-12-22T08:20:00Z"),
+  ];
+  const [w] = buildBrief([chat("Duyuru", all, "group")], NOW).waiting;
+  assert.deepEqual([w!.who, w!.text, w!.since], ["Sekreterlik", "Yarınki sınav iptal", "2026-12-22T08:00:00Z"]);
+  assert.deepEqual(w!.others.map((m) => m.who), ["Kaan", "Kaan", "Zeynep"]);
+  assert.equal(w!.sentAt, "2026-12-22T08:20:00Z", "Halledildi son mesaja kadar kapsar");
 });
 
 test("Elle önemli işaretlenen mesaj öne çıkar, eskide kalsa ve tahmin başka mesajı seçse de görünür", () => {
   const mine = msg("Kırmızı kutu bende");
   const all = [mine, msg("Ahmet abiyi kaybettik"), ...["Bir", "İki", "Üç", "Dört", "Beş"].map((t) => msg(t))];
   const [w] = buildBrief([{ ...chat("A", all), marked: new Set([mine.id]) }], NOW).waiting;
-  assert.deepEqual([w!.news, w!.marked, w!.earlier[0]!.text], [true, [mine.id], mine.body]);
+  assert.deepEqual([w!.news, w!.marked, w!.text], [true, [mine.id], mine.body]);
   assert.deepEqual(buildBrief([chat("A", all)], NOW).waiting[0]!.marked, []);
   const answered = [mine, msg("Tamam geliyorum", "2026-12-22T10:00:00Z", "outbound")];
   assert.equal(buildBrief([{ ...chat("A", answered), marked: new Set([mine.id]) }], NOW).waiting.length, 0, "cevaplanan mesaj işaretli diye geri gelmez");

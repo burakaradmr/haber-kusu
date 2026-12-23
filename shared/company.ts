@@ -25,12 +25,12 @@ export interface Conflict {
   sides: (Source & { day: string })[];
 }
 
-/** Cevaplanmamış sohbet: kendisi en yeni mesajdır. */
+/** Cevaplanmamış sohbet: kendisi önemli haberdir, yoksa en yeni mesajdır. `sentAt` her durumda en yeni mesajın zamanıdır. */
 export type Waiting = Source & {
-  /** Cevaplanmayan ilk mesajın zamanı. */
+  /** Önemli haberin, yoksa cevaplanmayan ilk mesajın zamanı. */
   since: string;
-  /** Ondan önce gelen, birlikte gösterilen en çok dört mesaj. */
-  earlier: { id: string; who: string; text: string }[];
+  /** Birlikte gösterilen en çok dört mesaj, eskiden yeniye. */
+  others: { id: string; who: string; text: string }[];
   /** Gösterilmeyen mesaj sayısı. */
   more: number;
   /** Sohbet yıldızlı. */

@@ -105,6 +105,7 @@ export function WaitingList({ items, short, onOpen, onDone }: {
     <ul className="divide-y divide-line border-y border-line">
       {items.map((w) => {
         const flag = (id: string) => w.marked.includes(id) && <Flag aria-label="Önemli" className="mr-1.5 inline size-3.5 fill-current align-[-0.1em] text-destructive" />;
+        const main = <p className="mt-1 line-clamp-6 break-words leading-relaxed">{flag(w.messageId)}{readable(w.text)}</p>;
         return <li key={w.workspaceId} className="py-4">
           <div className="flex items-baseline justify-between gap-3 text-sm">
             <span className="min-w-0">
@@ -116,12 +117,13 @@ export function WaitingList({ items, short, onOpen, onDone }: {
           {w.news && <p className="mt-0.5 text-sm font-semibold text-wait2">{w.marked.length ? "Önemli işaretledin" : "Önemli haber olabilir"}</p>}
           {w.tip && <p className="mt-0.5 line-clamp-2 text-sm text-dim">{w.tip}</p>}
           {w.more > 0 && <p className="mt-0.5 text-sm text-dim">{w.more} mesaj daha var</p>}
-          {w.earlier.map((m) => (
-            <p key={m.id} className="mt-1 line-clamp-2 break-words leading-relaxed">
-              {flag(m.id)}{m.who !== w.who && <span className="text-dim">{m.who}: </span>}{readable(m.text)}
+          {w.news && main}
+          {w.others.map((m) => (
+            <p key={m.id} className={`mt-1 line-clamp-2 break-words ${w.news ? "text-sm text-dim" : "leading-relaxed"}`}>
+              {flag(m.id)}{(m.who !== w.who || (w.news && w.group)) && <span className="text-dim">{m.who}: </span>}{readable(m.text)}
             </p>
           ))}
-          <p className="mt-1 line-clamp-6 break-words leading-relaxed">{flag(w.messageId)}{readable(w.text)}</p>
+          {!w.news && main}
           <div className="mt-2.5 flex gap-1.5">
             <button onClick={() => onOpen(w)} className={btn.primary}>{w.group ? "Grubu aç" : "Cevap yaz"}</button>
             <button onClick={() => onDone(w)} className={btn.quiet}><Check className="size-4" /> Halledildi</button>

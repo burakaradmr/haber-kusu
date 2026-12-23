@@ -67,7 +67,7 @@ export function seedSample(now = Date.now()): void {
     [2 * HOUR, "Selin Hoca", "Sunum taslağını yarın öğlene kadar gönderebilir misiniz?", undefined, "ornek_taslak"],
   ]);
   chat("ws_duyuru", "2-B Duyuru", { group: true, unread: 3 }, [
-    [100 * MIN, "Bölüm Sekreterliği", "[Görsel] Ara sınav programı ektedir", PHOTO.program],
+    [3 * DAY, "Bölüm Sekreterliği", "[Görsel] Ara sınav programı ektedir", PHOTO.program],
     [90 * MIN, "Bölüm Sekreterliği", "Yarınki programlama sınavı iptal, yeni tarih haftaya açıklanacak", undefined, "ornek_iptal"],
     [80 * MIN, "Kaan", "ohh be 😂"],
     [75 * MIN, "Zeynep", "Veri tabanı aynı günde mi peki?"],

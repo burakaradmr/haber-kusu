@@ -55,7 +55,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <div className="flex h-dvh flex-col">
       <p className="flex shrink-0 items-center justify-center gap-x-3 bg-[#01013f] px-3 py-1.5 text-center text-[0.8125rem] text-white">
-        <span>Deneme: herkes uydurma, yaptıkların kaydedilmez.</span>
+        <span>WhatsApp son yazanı, Haber Kuşu önemli olanı öne alır. Kişiler uydurma.</span>
         <button type="button" onClick={() => location.reload()} className="shrink-0 font-semibold underline underline-offset-2">Baştan başlat</button>
       </p>
       <div className="min-h-0 flex-1 [&>div]:h-full"><App /></div>

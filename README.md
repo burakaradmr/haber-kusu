@@ -2,7 +2,9 @@
 
 WhatsApp'ta herkes aynı listede, en son yazan en üstte. Annenin mesajı da ders grubunun sohbeti de aynı değerde görünür. Haber Kuşu sıralamayı tersine çevirir: önce senin için önemli kişiler, önemli haberler ve seçtiğin klasör gelir, gerisi arkada bekler.
 
-![Cevap bekleyenler ekranı](docs/ekran.png)
+**[Kurmadan dene](https://burakaradmr.github.io/haber-kusu/)** · Kişiler ve mesajlar uydurma, WhatsApp hesabı gerekmez, yaptıkların kaydedilmez.
+
+![Cevap bekleyenler: önce sınav iptali haberi, sonra yıldızlı kişiler, sonra klasör](docs/ekran.png)
 
 ## Ne yapar
 
@@ -12,11 +14,27 @@ WhatsApp'ta herkes aynı listede, en son yazan en üstte. Annenin mesajı da der
 - **Bildirim:** Telefonuna yalnız seçtiklerin haber verir.
 - **Fotoğraf ve dosyalar:** Bütün sohbetlerdeki görseller ve belgeler tek yerde aranır.
 
-"Önemli haber" ve "cevap bekliyor" ayrımı, bu bilgisayarda çalışan Türkçe kurallarla yapılır. Kural bazen yanılır; bu yüzden kesin konuşmaz, "olabilir" der.
+### Telefonda
 
-## Denemek için
+![Telefonda cevap bekleyenler, yıldızlı kişiden gelen bildirim ve sohbet](docs/telefon.png)
 
-Node.js 22.13 veya üstü gerekir. WhatsApp hesabı gerekmez, sohbetlerin hepsi uydurmadır.
+### Klasör
+
+Aynı iş için ayrı ayrı konuştuğun kişiler tek sayfada: kim cevap bekliyor, hangi karar alındı, kim ne yazdı.
+
+![Sergi ekibi klasörü: cevap bekleyenler, kararlar ve bütün konuşmalar](docs/klasor.png)
+
+### Fotoğraf ve dosyalar
+
+![Bütün sohbetlerdeki fotoğraflar](docs/dosyalar.png)
+
+## Nasıl karar veriyor
+
+"Önemli haber" ve "cevap bekliyor" ayrımı, uygulamanın içindeki Türkçe kurallarla yapılır. Kural bazen yanılır; bu yüzden kesin konuşmaz, "olabilir" der.
+
+## Kendi bilgisayarında denemek
+
+Node.js 22.13 veya üstü gerekir. Sohbetler yine uydurmadır.
 
 ```bash
 npm install

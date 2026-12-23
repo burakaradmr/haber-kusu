@@ -86,11 +86,14 @@ export function buildBrief(chats: ChatMessages[], now = Date.now()): CompanyBrie
       const big = marked.at(-1) ?? open.filter((m) => isBigNews(m.body)).at(-1);
       const old = big ?? open.filter((m) => wantsReply(m.body)).at(-1);
       if (old && !shown.includes(old)) shown[0] = old;
-      const last = shown.pop()!;
+      // Önemli haber varsa satır onunla açılır: altındaki sohbet, haberi kimin ne zaman verdiğini gizlemesin.
+      const lead = big ?? shown.at(-1)!;
+      shown.splice(shown.indexOf(lead), 1);
       waiting.push({
-        ...source(chat, last),
-        since: open[0]!.sentAt,
-        earlier: shown.map((m) => ({ id: m.id, who: source(chat, m).who, text: m.body })),
+        ...source(chat, lead),
+        sentAt: open.at(-1)!.sentAt,
+        since: (big ?? open[0]!).sentAt,
+        others: shown.map((m) => ({ id: m.id, who: source(chat, m).who, text: m.body })),
         more: open.length - shown.length - 1,
         important: !!chat.important,
         news: !!big,
