@@ -13,6 +13,13 @@ test("Important news is recognised by meaning, ordinary chat is not", () => {
   assert.deepEqual(small.filter((s) => isBigNews(s)), []);
 });
 
+test("Losing a match is not losing a person", () => {
+  const big = ["dün gece kaybettik", "maçtan dönerken Ahmet abiyi kaybettik", "Rıza amcayı kaybettik, maça gelemem", "maçı kaybettik ama asıl Rıza abiyi kaybettik", "Umut'u kaybettik", "dedemi yolda kaybettik", "babamı o zaman kaybettik", "annemi kaybettim", "Ali babasını kaybetti", "eşini kaybetmiş", "dedemin öldüğünü yeni öğrendim", "komşu ölmüş", "amcası hastalıktan öldü"];
+  const small = ["maçı kaybettik", "Maçı yine kaybettik ya", "kaybettik ya maçı", "3-1 kaybettik", "kaybettik 2-0", "penaltılarda kaybettik", "finali son dakikada kaybettik", "yine kaybettik", "anahtarı kaybettik", "çok zaman kaybettik", "eşyamı kaybettim", "gülmekten öldüm", "yorgunluktan öldük", "şarjım öldü", "işimi böldü", "pastayı bölmüş"];
+  assert.deepEqual(big.filter((s) => !isBigNews(s)), []);
+  assert.deepEqual(small.filter((s) => isBigNews(s)), []);
+});
+
 test("A person in a folder carries the folder name once", () => {
   assert.equal(inFolder("Deniz Yılmaz", "Abc"), "Abc - Deniz Yılmaz");
   assert.equal(inFolder("ABC - Proje", "Abc"), "ABC - Proje");

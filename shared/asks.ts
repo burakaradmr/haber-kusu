@@ -64,16 +64,31 @@ export function isClosing(body: string) {
   return left !== plain(rest) && !left.replace(EXTRA, "").trim();
 }
 
+// "Maçı kaybettik", "3-1 kaybettik", "çok zaman kaybettik" haber değildir. Yalnız kaybedilen şey hemen yanında
+// yazıyorsa elenir; "maçtan dönerken Ahmet abiyi kaybettik" ve tek başına "kaybettik" önemli kalır.
+const GAME = "(?:mac|final|derbi|oyun|set|raund|kupa|sampiyonlug|lig|puan|penalti|secim|iddia|bahis|bahs|kupon)";
+const THING = `(?:${GAME}|para|dava|ihale|anahtar|telefon|cuzdan|canta|kumanda|yol|(?<!\\b(?:o|ne|bu) )zaman|vakit|vakt|baglanti)`;
+const OBJECT = "(?:[iu]|y[iu]|s[iu]|s[iu]n[iu]|[iu]m[iu]z[iu]|m[iu]z[iu]|l[ae]r[iu]|l[ae]r[iu]m[iu]z[iu])?";
+const BETWEEN = "(?:(?:da|de|yine|gene|cok|fena|kotu|maalesef|malesef|ya|be|kanka|bitti|son|dakikada|dakika|farkla|evde|dun|bugun|\\d+) )*";
+const LOST = [
+  `(?<!(?:\\b${THING}${OBJECT}|\\b${GAME}(?:l[ae]r)?[dt][ae]|\\buzatmalarda|\\bdeplasmanda|\\b\\d \\d|\\b(?:yine|gene)) ${BETWEEN})\\bkaybettik\\b(?! ${BETWEEN}(?:${THING}${OBJECT}\\b|\\d \\d\\b))`,
+  // "annemi kaybettim", "babasını kaybetti"
+  "\\b(?:anne|baba|dede|nine|anneanne|babaanne|abi|abla|kardes|amca|dayi|teyze|hala|yenge|eniste|kuzen|es|ogl|kiz|bebeg)(?:[iu]?m|[iu]?n|s[iu]n|[iu]?m[iu]z|l[ae]r[iu]n|y)?[iu] kaybet(?:t[iu]|m[iu]s)[a-z]*",
+].join("|");
+
 const NEWS = new RegExp(
   [
-    "\\bkaybettik\\b|\\bvefat|\\bcenaze|\\btaziye|\\bbas(?:in|iniz|imiz) sag ?ol",
+    LOST,
+    "\\bvefat|\\bcenaze|\\btaziye|\\bbas(?:in|iniz|imiz) sag ?ol",
     "\\bhastane|\\bambulans|\\bameliyat|\\byogun bakim|\\bkaza(?:da|dan)?\\b|\\bkalp krizi|\\bbayildi|\\byaralan|\\bdogurdu\\b|\\bdogum yapti",
     "\\bimdat|\\byardim (?:et|lazim)|\\byangin|\\bdeprem|\\bkarakol|\\bgozalti|\\bcalindi|\\bsu basti|\\bkovuldu|\\bisten cikar",
     "\\bacil(?:en)?\\b(?! degil)|\\bhemen ara\\b|\\bson (?:gun|saat)\\b|\\biptal\\b|\\bertelendi",
   ].join("|"),
 );
+// "Gülmekten öldüm", "şarjım öldü", "işimi böldü" haber değildir. "ö" ile "o" ayrılsın diye harfler sadeleştirilmeden bakılır.
+const DIED = /(?<!\p{L})(?<!(?:gülmekten|yorgunluktan|meraktan|sıkıntıdan|şarj\p{L}*|pil\p{L}*|telefon\p{L}*|bilgisayar\p{L}*|oyunda) )(?:öldü(?![mkr])|ölmüş(?!üm|üz)|öldürüldü|öldürmüş)/u;
 /** Kimden gelirse gelsin öne alınacak haber mi? Yalnız sırayı değiştirir, hiçbir mesajı elemez. */
-export const isBigNews = (body: string) => NEWS.test(plain(body)) || /öldü|ölmüş/.test(body.toLocaleLowerCase("tr"));
+export const isBigNews = (body: string) => NEWS.test(plain(body)) || DIED.test(body.toLocaleLowerCase("tr"));
 
 export function wantsReply(body: string) {
   const t = plain(body);

@@ -8,7 +8,7 @@ import { btn } from "./ui";
 
 const RULE: Record<PushRule["kind"], (name: string) => [string, string?]> = {
   star: () => ["Yıldızlı kişiler ve gruplar"],
-  news: () => ["Önemli haber olabilecek mesajlar", "Kimden gelirse gelsin. Vefat, kaza, hastane, iptal gibi."],
+  news: () => ["Önemli haber olabilecek mesajlar", "Kimden gelirse gelsin."],
   folder: (name) => [`${name} klasörü`],
   rest: () => ["Diğer herkes"],
 };

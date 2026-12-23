@@ -5,7 +5,7 @@ import { Modal } from "./controls";
 import { btn } from "./ui";
 
 const ICON = { news: AlertCircle, star: Star, folder: Folder, rest: MessagesSquare };
-const HINT = { news: "Vefat, hastane, acil, iptal gibi", star: "", folder: "Klasör", rest: "Yıldızı ve klasörü olmayanlar" };
+const HINT = { news: "Kimden gelirse gelsin", star: "", folder: "Klasör", rest: "Yıldızı ve klasörü olmayanlar" };
 
 /** Cevap bekleyenlerin sırası: tutup sürükle ya da oklarla taşı. */
 export function OrderDialog({ order, onClose, onSave }: { order: Rank[]; onClose: () => void; onSave: (keys: string[]) => Promise<void> }) {
